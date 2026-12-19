@@ -1,0 +1,256 @@
+{
+  "active_rows": 1907454,
+  "unique_cnpj": 1907454,
+  "with_razao": 1907454,
+  "with_fantasia": 243198,
+  "with_email": 1834707,
+  "with_phone": 1892906,
+  "with_porte": 1907434,
+  "by_tier": [
+    [
+      "extended",
+      1806204
+    ],
+    [
+      "adjacent",
+      89493
+    ],
+    [
+      "core",
+      11757
+    ]
+  ],
+  "by_cnae": [
+    [
+      "4930201",
+      "Transporte rodoviário de carga municipal",
+      "公路货运",
+      509264
+    ],
+    [
+      "4930202",
+      "Transporte rodoviário de carga intermunicipal/interestadual/internacional",
+      "公路货运",
+      478938
+    ],
+    [
+      "5320201",
+      "Serviços de malote não realizados pelo Correio Nacional",
+      "快递/邮包",
+      351995
+    ],
+    [
+      "5320202",
+      "Serviços de entrega rápida",
+      "快递",
+      313091
+    ],
+    [
+      "5212500",
+      "Carga e descarga",
+      "装卸",
+      57656
+    ],
+    [
+      "4930204",
+      "Transporte rodoviário de mudanças",
+      "搬家公司",
+      36678
+    ],
+    [
+      "5223100",
+      "Terminais rodoviários e ferroviários",
+      "运输场站",
+      35460
+    ],
+    [
+      "5229002",
+      "Atividades auxiliares dos transportes terrestres",
+      "运输辅助",
+      27512
+    ],
+    [
+      "5229099",
+      "Outras atividades auxiliares dos transportes terrestres",
+      "其他运输辅助",
+      20450
+    ],
+    [
+      "4930203",
+      "Transporte rodoviário de produtos perigosos",
+      "公路货运",
+      18006
+    ],
+    [
+      "5211799",
+      "Depósitos de mercadorias para terceiros",
+      "仓储",
+      7973
+    ],
+    [
+      "5211702",
+      "Guarda-móveis",
+      "仓储",
+      7202
+    ],
+    [
+      "5211701",
+      "Armazéns gerais - emissão de warrant",
+      "仓储",
+      6584
+    ],
+    [
+      "5250804",
+      "Organização logística do transporte de carga",
+      "物流/货代",
+      5298
+    ],
+    [
+      "5240199",
+      "Atividades auxiliares dos transportes aéreos",
+      "空运辅助",
+      4805
+    ],
+    [
+      "5099801",
+      "Outras atividades de transporte aquaviário",
+      "水运辅助",
+      3945
+    ],
+    [
+      "5250803",
+      "Agenciamento de cargas, exceto para o transporte marítimo",
+      "货代",
+      3561
+    ],
+    [
+      "5099899",
+      "Outras atividades de transporte aquaviário",
+      "水运辅助",
+      2350
+    ],
+    [
+      "5232000",
+      "Atividades de agenciamento marítimo",
+      "船代",
+      2190
+    ],
+    [
+      "5250802",
+      "Atividades de despachantes aduaneiros",
+      "报关行",
+      2140
+    ],
+    [
+      "5250801",
+      "Comissaria de despachos",
+      "船舶供应/报关代理",
+      2121
+    ],
+    [
+      "5021101",
+      "Transporte por navegação interior de carga municipal",
+      "内河货运",
+      2018
+    ],
+    [
+      "5011401",
+      "Transporte marítimo de cabotagem - Carga",
+      "海运承运人",
+      1325
+    ],
+    [
+      "5231102",
+      "Operação de terminais portuários",
+      "港口管理",
+      1066
+    ],
+    [
+      "5021102",
+      "Transporte por navegação interior de carga intermunicipal",
+      "内河货运",
+      850
+    ],
+    [
+      "5250805",
+      "Operador de transporte multimodal - OTM",
+      "多式联运经营人",
+      758
+    ],
+    [
+      "5239799",
+      "Atividades auxiliares dos transportes aquaviários",
+      "水运辅助",
+      614
+    ],
+    [
+      "5030101",
+      "Navegação de apoio marítimo",
+      "港口/海上支持",
+      593
+    ],
+    [
+      "5222200",
+      "Serviços de capatazia, estiva e movimentação de carga",
+      "运输辅助",
+      548
+    ],
+    [
+      "5229001",
+      "Serviços de apoio ao transporte terrestre",
+      "运输辅助",
+      408
+    ],
+    [
+      "5030102",
+      "Navegação de apoio portuário",
+      "港口/海上支持",
+      385
+    ],
+    [
+      "5239701",
+      "Atividades auxiliares dos transportes aquaviários",
+      "水运辅助",
+      348
+    ],
+    [
+      "5240101",
+      "Operação de aeroportos",
+      "空运辅助",
+      322
+    ],
+    [
+      "5221400",
+      "Serviços de coordenação e controle do transporte de carga",
+      "运输辅助",
+      317
+    ],
+    [
+      "5120000",
+      "Transporte aéreo de carga",
+      "航空货运",
+      287
+    ],
+    [
+      "5231101",
+      "Administração portuária",
+      "港口管理",
+      178
+    ],
+    [
+      "5012201",
+      "Transporte marítimo de longo curso - Carga",
+      "海运承运人",
+      165
+    ],
+    [
+      "5231103",
+      "Operação de instalações portuárias",
+      "港口管理",
+      53
+    ]
+  ],
+  "source": "cnpjaberto HF Parquet mirror (Receita Federal CNPJ 2026-10)",
+  "has_empresas": true,
+  "out": "data/br_cargo_full/br_cargo_full.parquet"
+}
