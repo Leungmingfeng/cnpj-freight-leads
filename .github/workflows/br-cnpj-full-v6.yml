@@ -1,4 +1,5 @@
 name: BR CNPJ full cargo logistics (B)
+# v6b: strip CPF suffix from MEI legal names
 
 on:
   push:
