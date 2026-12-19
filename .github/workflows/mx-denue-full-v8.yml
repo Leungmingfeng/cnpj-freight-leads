@@ -76,7 +76,16 @@ jobs:
 
       - name: Build full and logistics DENUE Parquet
         run: |
-          python lead_pipeline/build_mx_denue_full.py --csv-dir data/denue_csv --out-dir data/mx_denue
+          python lead_pipeline/build_mx_denue_full.py --csv-dir data/denue_csv --out-dir data/mx_denue 2>&1 | tee build.log
+
+      - name: Upload build log on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view mx-denue-full-v8 >/dev/null 2>&1 || gh release create mx-denue-full-v8 --title "Mexico INEGI DENUE full bulk v8" --notes "DENUE build"
+          tail -n 250 build.log > build_error.txt 2>/dev/null || true
+          gh release upload mx-denue-full-v8 build_error.txt --clobber || true
 
       - name: Publish DENUE datasets as public Release assets
         env:
