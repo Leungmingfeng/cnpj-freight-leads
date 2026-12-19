@@ -80,7 +80,7 @@ def main():
     con.executemany("INSERT INTO cnae_map VALUES (?,?,?,?)", [(k, v[0], v[1], v[2]) for k, v in CODES.items()])
     sel = ",".join("'" + k + "'" for k in CODES)
     select_emp = """
-            e.razao_social AS razao_social,
+            regexp_replace(e.razao_social, '\\s+\\d{3}\\.?\\d{3}\\.?\\d{3}-?\\d{2}\\s*$', '') AS razao_social,
             e.natureza_juridica AS natureza_juridica,
             e.porte_empresa AS porte_empresa,
             e.capital_social AS capital_social
@@ -141,7 +141,7 @@ def main():
         "active_rows": summary[0], "unique_cnpj": summary[1], "with_razao": summary[2], "with_fantasia": summary[3],
         "with_email": summary[4], "with_phone": summary[5], "with_porte": summary[6],
         "by_tier": by_tier, "by_cnae": by_cnae, "source": "cnpjaberto HF Parquet mirror (Receita Federal CNPJ 2026-10)",
-        "has_empresas": has_emp, "out": out,
+        "has_empresas": has_emp, "cpf_suffix_stripped": True, "out": out,
     }
     with open(os.path.join(args.out_dir, "br_cargo_full_summary.json"), "w", encoding="utf-8") as f:
         json.dump(summary_obj, f, ensure_ascii=False, indent=2)
