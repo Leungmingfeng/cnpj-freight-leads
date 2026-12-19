@@ -1,0 +1,80 @@
+name: BR CNPJ contacts (email/mobile) v4
+
+on:
+  push:
+    paths:
+      - '.github/workflows/br-cnpj-emails-v4.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Download Estabelecimentos ZIPs only (5.5 GB)
+        id: download
+        run: |
+          python lead_pipeline/download_cnpj.py --month 2026-12 --out data/cnpj --workers 3 \
+            --files Estabelecimentos0.zip Estabelecimentos1.zip Estabelecimentos2.zip \
+            Estabelecimentos3.zip Estabelecimentos4.zip Estabelecimentos5.zip \
+            Estabelecimentos6.zip Estabelecimentos7.zip Estabelecimentos8.zip Estabelecimentos9.zip
+
+      - name: Extract registry email and phones for core/adjacent freight CNAEs
+        id: extract
+        if: always()
+        run: |
+          python lead_pipeline/extract_cnpj_emails.py --month 2026-12 --base-dir data/cnpj
+
+      - name: Upload contacts CSV artifact
+        if: steps.extract.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: br-cnpj-contacts-2026-12-v4
+          path: |
+            data/cnpj/2026-12/emails/br_cnpj_contacts.csv
+            data/cnpj/2026-12/emails/summary.json
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 9
+
+      - name: Publish status summary
+        if: always()
+        env:
+          DOWNLOAD_OUTCOME: ${{ steps.download.outcome }}
+          EXTRACT_OUTCOME: ${{ steps.extract.outcome }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          mkdir -p results
+          python - <<'PY'
+          import datetime, json, os, shutil
+          status = {
+              "run_id": os.environ.get("RUN_ID", ""),
+              "generated_at_utc": datetime.datetime.utcnow().isoformat() + "Z",
+              "download_outcome": os.environ.get("DOWNLOAD_OUTCOME", ""),
+              "extract_outcome": os.environ.get("EXTRACT_OUTCOME", ""),
+              "note": "Contacts CSV is in artifact br-cnpj-contacts-2026-12-v4",
+          }
+          with open("results/br_cnpj_contacts_status_v4.json", "w", encoding="utf-8") as f:
+              json.dump(status, f, ensure_ascii=False, indent=2)
+          src = "data/cnpj/2026-12/emails/summary.json"
+          if os.path.exists(src):
+              shutil.copyfile(src, "results/br_cnpj_contacts_summary_v4.json")
+          print(json.dumps(status, ensure_ascii=False))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/ || true
+          git commit -m "Update BR CNPJ contacts extraction status v4 [skip ci]" || echo "no changes to commit"
+          git pull --rebase origin main || true
+          git push origin HEAD:main || echo "push failed"
