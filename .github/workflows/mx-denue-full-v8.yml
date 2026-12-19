@@ -38,6 +38,15 @@ jobs:
               && echo "OK $f $(stat -c%s "data/denue_zips/$f")" \
               || echo "FAIL $f"
           ' _ {}
+          echo "Retry missing states sequentially"
+          for i in $(seq -w 1 32); do
+            f="data/denue_zips/denue_${i}_csv.zip"
+            if [ ! -s "$f" ]; then
+              echo "RETRY denue_${i}_csv.zip"
+              curl -L --fail --retry 6 --retry-all-errors --retry-delay 5 --connect-timeout 30 -o "$f" "https://www.inegi.org.mx/contenidos/masiva/denue/denue_${i}_csv.zip" && echo "RETRY_OK $f $(stat -c%s "$f")" || echo "RETRY_FAIL $f"
+            fi
+          done
+          ls -lh data/denue_zips | tail -40
 
       - name: Extract DENUE CSVs
         run: |
