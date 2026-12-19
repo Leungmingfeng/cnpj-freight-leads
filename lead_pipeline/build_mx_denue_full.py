@@ -40,7 +40,11 @@ def main():
     ap.add_argument("--out-dir", default="data/mx_denue")
     args = ap.parse_args()
     os.makedirs(args.out_dir, exist_ok=True)
-    files = sorted(glob.glob(os.path.join(args.csv_dir, "**", "*.csv"), recursive=True))
+    all_files = sorted(glob.glob(os.path.join(args.csv_dir, "**", "*.csv"), recursive=True))
+    files = [f for f in all_files if "diccionario" not in os.path.basename(f).lower()]
+    data_like = [f for f in files if "denue_inegi" in os.path.basename(f).lower()]
+    if data_like:
+        files = data_like
     print("CSV files", len(files), flush=True)
     if not files:
         raise SystemExit("no csv files found")
