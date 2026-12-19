@@ -1,34 +1,202 @@
 {
-  "total_rows": 5326725,
-  "with_name": 0,
-  "with_phone": 0,
+  "total_rows": 634296,
+  "with_name": 634296,
+  "with_phone": 249644,
   "with_email": 0,
   "with_website": 0,
-  "with_employee_range": 0,
-  "logistics_rows": 0,
-  "logistics_with_phone": 0,
+  "with_employee_range": 634296,
+  "logistics_rows": 2159,
+  "logistics_with_phone": 711,
   "logistics_with_email": 0,
-  "top_logistics_activities": [],
+  "top_logistics_activities": [
+    [
+      "488511",
+      "Servicios de agencias aduanales",
+      1575
+    ],
+    [
+      "484210",
+      "Servicios de mudanzas",
+      219
+    ],
+    [
+      "493119",
+      "Otros servicios de almacenamiento general sin instalaciones especializadas",
+      178
+    ],
+    [
+      "493190",
+      "Otros servicios de almacenamiento con instalaciones especializadas",
+      85
+    ],
+    [
+      "482110",
+      "Transporte por ferrocarril",
+      56
+    ],
+    [
+      "488320",
+      "Servicios de carga y descarga para el transporte por agua",
+      32
+    ],
+    [
+      "488210",
+      "Servicios relacionados con el transporte por ferrocarril",
+      14
+    ]
+  ],
   "top_activities": [
     [
-      "",
-      "",
-      5326725
+      "813210",
+      "Asociaciones y organizaciones religiosas",
+      44911
+    ],
+    [
+      "461130",
+      "Comercio al por menor de frutas y verduras frescas",
+      40223
+    ],
+    [
+      "621211",
+      "Consultorios dentales del sector privado",
+      31936
+    ],
+    [
+      "461121",
+      "Comercio al por menor de carnes rojas",
+      31895
+    ],
+    [
+      "465912",
+      "Comercio al por menor de regalos",
+      31521
+    ],
+    [
+      "461212",
+      "Comercio al por menor de cerveza",
+      23737
+    ],
+    [
+      "461122",
+      "Comercio al por menor de carne de aves",
+      23454
+    ],
+    [
+      "722518",
+      "Restaurantes que preparan otro tipo de alimentos para llevar",
+      21009
+    ],
+    [
+      "463310",
+      "Comercio al por menor de calzado",
+      18938
+    ],
+    [
+      "466312",
+      "Comercio al por menor de plantas y flores naturales",
+      18406
+    ],
+    [
+      "461190",
+      "Comercio al por menor de otros alimentos",
+      17913
+    ],
+    [
+      "621111",
+      "Consultorios de medicina general del sector privado",
+      17353
+    ],
+    [
+      "621113",
+      "Consultorios de medicina especializada del sector privado",
+      15709
+    ],
+    [
+      "722412",
+      "Bares, cantinas y similares",
+      14823
+    ],
+    [
+      "462112",
+      "Comercio al por menor en minisupers",
+      14399
+    ],
+    [
+      "931610",
+      "Actividades administrativas de instituciones de bienestar social",
+      10661
+    ],
+    [
+      "467114",
+      "Comercio al por menor de vidrios y espejos",
+      9724
+    ],
+    [
+      "461140",
+      "Comercio al por menor de semillas y granos alimenticios, especias y chiles secos",
+      9176
+    ],
+    [
+      "561432",
+      "Servicios de acceso a computadoras",
+      8877
+    ],
+    [
+      "461170",
+      "Comercio al por menor de paletas de hielo y helados",
+      8770
     ]
   ],
   "header": [
-    "DICCIONARIO DE DATOS DENUE (25/11/2026)",
-    "",
-    "",
-    "",
-    ""
+    "ID",
+    "CLEE",
+    "NOM_ESTAB",
+    "RAZ_SOCIAL",
+    "CODIGO_ACT",
+    "NOMBRE_ACT",
+    "PER_OCU",
+    "TIPO_VIAL",
+    "NOM_VIAL",
+    "TIPO_V_E_1",
+    "NOM_V_E_1",
+    "TIPO_V_E_2",
+    "NOM_V_E_2",
+    "TIPO_V_E_3",
+    "NOM_V_E_3",
+    "NUMERO_EXT",
+    "LETRA_EXT",
+    "EDIFICIO",
+    "EDIFICIO_E",
+    "NUMERO_INT",
+    "LETRA_INT",
+    "TIPO_ASENT",
+    "NOMB_ASENT",
+    "TIPOCENCOM",
+    "NOM_CENCOM",
+    "NUM_LOCAL",
+    "COD_POSTAL",
+    "CVEGEO",
+    "CVE_ENT",
+    "ENTIDAD",
+    "CVE_MUN",
+    "MUNICIPIO",
+    "CVE_LOC",
+    "LOCALIDAD",
+    "CVE_AGEB",
+    "CVE_MZA",
+    "TELEFONO",
+    "CORREOELEC",
+    "WWW",
+    "TIPOUNIECO",
+    "LATITUD",
+    "LONGITUD",
+    "FECHA_ALTA"
   ],
   "delimiter": ",",
   "encoding": "latin1",
   "download_url_pattern": "https://www.inegi.org.mx/contenidos/masiva/denue/denue_XX_csv.zip",
   "source": "INEGI DENUE official bulk CSV (2026 edition)",
   "files": [
-    "data/denue_csv/denue_diccionario_de_datos.csv",
     "data/denue_csv/denue_inegi_01_.csv",
     "data/denue_csv/denue_inegi_02_.csv",
     "data/denue_csv/denue_inegi_03_.csv",
