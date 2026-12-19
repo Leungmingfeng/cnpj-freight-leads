@@ -1,0 +1,9 @@
+{
+  "run_id": "50443503175",
+  "generated_at_utc": "2026-12-19T04:29:29.318050Z",
+  "probe_speed_kb_s": "471.9",
+  "probe_fast": "false",
+  "download_outcome": "skipped",
+  "extract_outcome": "skipped",
+  "note": "Full leads CSV is in Actions artifact br-cnpj-leads-2026-12; repo contains counts only."
+}
