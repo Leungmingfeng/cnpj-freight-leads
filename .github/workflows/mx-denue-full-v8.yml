@@ -1,0 +1,87 @@
+name: MX DENUE full bulk (B)
+
+on:
+  push:
+    paths:
+      - '.github/workflows/mx-denue-full-v8.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install DuckDB
+        run: pip install duckdb
+
+      - name: Download 32 DENUE state ZIPs
+        run: |
+          mkdir -p data/denue_zips
+          for i in $(seq -w 1 32); do
+            echo "denue_${i}_csv.zip"
+          done | xargs -P 4 -I{} bash -c '
+            f="$1"
+            [ -s "data/denue_zips/$f" ] && { echo "SKIP $f"; exit 0; }
+            curl -L --fail --retry 4 --retry-delay 3 --connect-timeout 30 -o "data/denue_zips/$f" "https://www.inegi.org.mx/contenidos/masiva/denue/$f" \
+              && echo "OK $f $(stat -c%s "data/denue_zips/$f")" \
+              || echo "FAIL $f"
+          ' _ {}
+
+      - name: Extract DENUE CSVs
+        run: |
+          python - <<'PY'
+          import glob, os, zipfile, shutil
+          os.makedirs('data/denue_csv', exist_ok=True)
+          for z in sorted(glob.glob('data/denue_zips/*.zip')):
+              try:
+                  with zipfile.ZipFile(z) as zz:
+                      for n in zz.namelist():
+                          if n.lower().endswith('.csv'):
+                              out = os.path.join('data/denue_csv', os.path.basename(n))
+                              with zz.open(n) as src, open(out, 'wb') as dst:
+                                  shutil.copyfileobj(src, dst)
+                              print('EXTRACTED', z, '->', out, os.path.getsize(out), flush=True)
+              except Exception as e:
+                  print('EXTRACT_FAIL', z, type(e).__name__, str(e)[:200], flush=True)
+          print('CSVS', len(glob.glob('data/denue_csv/*.csv')), flush=True)
+          PY
+
+      - name: Build full and logistics DENUE Parquet
+        run: |
+          python lead_pipeline/build_mx_denue_full.py --csv-dir data/denue_csv --out-dir data/mx_denue
+
+      - name: Publish DENUE datasets as public Release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view mx-denue-full-v8 >/dev/null 2>&1 || gh release create mx-denue-full-v8 \
+            --title "Mexico INEGI DENUE full bulk v8" \
+            --notes "Official INEGI DENUE 2026 state CSV bulk downloads, normalized to Parquet (all establishments + freight/logistics subset). Public open data."
+          gh release upload mx-denue-full-v8 \
+            data/mx_denue/mx_denue_full.parquet \
+            data/mx_denue/mx_denue_logistics.parquet \
+            data/mx_denue/mx_denue_summary.json \
+            --clobber
+
+      - name: Publish status summary
+        if: always()
+        run: |
+          mkdir -p results
+          cp data/mx_denue/mx_denue_summary.json results/mx_denue_summary_v8.json 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/ || true
+          git commit -m "Update MX DENUE full build status v8 [skip ci]" || echo "no changes"
+          git pull --rebase origin main || true
+          git push origin HEAD:main || echo "push failed"
