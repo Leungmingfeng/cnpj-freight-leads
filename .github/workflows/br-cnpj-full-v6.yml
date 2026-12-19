@@ -69,6 +69,19 @@ jobs:
           retention-days: 30
           compression-level: 0
 
+      - name: Publish parquet as public GitHub Release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view br-cargo-full-v6 >/dev/null 2>&1 || gh release create br-cargo-full-v6 \
+            --title "Brazil CNPJ cargo logistics full v6 (1.9M)" \
+            --notes "Active Brazilian cargo/logistics establishments from Receita Federal CNPJ open data (cnpjaberto Parquet mirror), with legal name, email, phone, CNAE, address and porte."
+          gh release upload br-cargo-full-v6 \
+            data/br_cargo_full/br_cargo_full.parquet \
+            data/br_cargo_full/br_cargo_full_summary.json \
+            data/br_cargo_full/br_cargo_full_sample_2000.csv \
+            --clobber
+
       - name: Publish status summary
         if: always()
         env:
