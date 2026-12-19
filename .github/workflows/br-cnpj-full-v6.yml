@@ -1,0 +1,94 @@
+name: BR CNPJ full cargo logistics (B)
+
+on:
+  push:
+    paths:
+      - '.github/workflows/br-cnpj-full-v6.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install DuckDB
+        run: pip install duckdb
+
+      - name: Download Empresas + Estabelecimentos Parquet from Hugging Face
+        run: |
+          mkdir -p data/cnpj_full/estabelecimentos data/cnpj_full/empresas
+          cat > /tmp/dl.sh <<'EOF'
+          #!/bin/bash
+          set -e
+          f="$1"
+          base="datasets/cnpjaberto/cnpj-dados-receita-brasil-2026-10/resolve/main/$f"
+          dest="data/cnpj_full/$f"
+          if [ -s "$dest" ]; then echo "SKIP $f"; exit 0; fi
+          curl -L --fail --retry 4 --retry-delay 3 --connect-timeout 30 -o "$dest" "https://huggingface.co/$base" \
+            || curl -L --fail --retry 4 --retry-delay 3 --connect-timeout 30 -o "$dest" "https://hf-mirror.com/$base"
+          ls -lh "$dest"
+          EOF
+          chmod +x /tmp/dl.sh
+          for i in 0 1 2 3 4 5 6 7 8 9; do
+            echo "estabelecimentos/estabelecimentos$i.parquet"
+            echo "empresas/empresas$i.parquet"
+          done | xargs -P 4 -I{} /tmp/dl.sh "{}"
+
+      - name: Build full cargo/logistics B dataset
+        run: |
+          python lead_pipeline/build_br_cargo_full.py --base-dir data/cnpj_full --out-dir data/br_cargo_full
+
+      - name: Create 2,000-row CSV sample
+        run: |
+          python - <<'PY'
+          import duckdb
+          con = duckdb.connect()
+          con.execute("COPY (SELECT * FROM read_parquet('data/br_cargo_full/br_cargo_full.parquet') LIMIT 2000) TO 'data/br_cargo_full/br_cargo_full_sample_2000.csv' (HEADER, DELIMITER ',')")
+          PY
+
+      - name: Upload full B dataset artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: br-cnpj-cargo-full-v6
+          path: |
+            data/br_cargo_full/br_cargo_full.parquet
+            data/br_cargo_full/br_cargo_full_summary.json
+            data/br_cargo_full/br_cargo_full_sample_2000.csv
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+
+      - name: Publish status summary
+        if: always()
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          mkdir -p results
+          python - <<'PY'
+          import datetime, json, os, shutil
+          status = {"run_id": os.environ.get("RUN_ID", ""), "generated_at_utc": datetime.datetime.utcnow().isoformat() + "Z",
+                    "note": "Full B dataset is in artifact br-cnpj-cargo-full-v6"}
+          with open("results/br_cargo_full_status_v6.json", "w", encoding="utf-8") as f:
+              json.dump(status, f, ensure_ascii=False, indent=2)
+          src = "data/br_cargo_full/br_cargo_full_summary.json"
+          if os.path.exists(src):
+              shutil.copyfile(src, "results/br_cargo_full_summary_v6.json")
+          print(json.dumps(status, ensure_ascii=False))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/ || true
+          git commit -m "Update BR cargo B dataset status v6 [skip ci]" || echo "no changes to commit"
+          git pull --rebase origin main || true
+          git push origin HEAD:main || echo "push failed"
