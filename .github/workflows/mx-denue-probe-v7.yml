@@ -1,0 +1,64 @@
+name: MX DENUE probe
+
+on:
+  push:
+    paths:
+      - '.github/workflows/mx-denue-probe-v7.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Download DENUE Aguascalientes CSV zip
+        run: |
+          mkdir -p denue_probe
+          curl -L --fail --retry 4 --connect-timeout 30 -o denue_probe/denue_01.zip "https://www.inegi.org.mx/contenidos/masiva/denue/denue_01_csv.zip"
+          ls -lh denue_probe/denue_01.zip
+          python - <<'PY'
+          import zipfile, io, csv, json, os
+          z = zipfile.ZipFile('denue_probe/denue_01.zip')
+          print('ZIP', [(i.filename, i.file_size) for i in z.infolist()[:10]], flush=True)
+          name = [n for n in z.namelist() if n.lower().endswith('.csv')][0]
+          raw = z.open(name).read(4000000)
+          text = None
+          for enc in ('utf-8-sig', 'latin1', 'cp1252'):
+              try:
+                  text = raw.decode(enc)
+                  print('ENC', enc, flush=True)
+                  break
+              except Exception as e:
+                  print('ENC_FAIL', enc, flush=True)
+          lines = text.splitlines()
+          print('HEADER', lines[0][:1000], flush=True)
+          for l in lines[1:3]:
+              print('ROW', l[:1500], flush=True)
+          with open('denue_probe/head.txt', 'w', encoding='utf-8') as f:
+              f.write(lines[0] + '\n')
+              for l in lines[1:3]:
+                  f.write(l + '\n')
+          PY
+
+      - name: Upload probe output
+        uses: actions/upload-artifact@v4
+        with:
+          name: mx-denue-probe-v7
+          path: denue_probe/head.txt
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Publish status summary
+        if: always()
+        run: |
+          mkdir -p results
+          echo '{"probe":"mx-denue","status":"see logs"}' > results/mx_denue_probe_status.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/ || true
+          git commit -m "Update MX DENUE probe status [skip ci]" || echo "no changes"
+          git pull --rebase origin main || true
+          git push origin HEAD:main || echo "push failed"
