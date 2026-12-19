@@ -1,4 +1,5 @@
 name: MX DENUE full bulk (B)
+# v8b: robust CSV dialect reading
 
 on:
   push:
