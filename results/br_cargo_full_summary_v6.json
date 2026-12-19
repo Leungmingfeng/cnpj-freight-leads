@@ -252,5 +252,6 @@
   ],
   "source": "cnpjaberto HF Parquet mirror (Receita Federal CNPJ 2026-10)",
   "has_empresas": true,
+  "cpf_suffix_stripped": true,
   "out": "data/br_cargo_full/br_cargo_full.parquet"
 }
