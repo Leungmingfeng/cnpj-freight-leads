@@ -111,7 +111,7 @@ def main():
     con = duckdb.connect()
     con.execute("SET threads=4"); con.execute("SET enable_progress_bar=false")
     np = norm_path.replace("\\", "/")
-    con.execute(f"CREATE VIEW raw AS SELECT * FROM read_csv('{np}', header=true, all_varchar=true, strict_mode=false, null_padding=true)")
+    con.execute(f"CREATE VIEW raw AS SELECT * FROM read_csv('{np}', header=true, delim=',', quote='\"', escape='\"', all_varchar=true, strict_mode=false, null_padding=true, ignore_errors=true, max_line_size=10000000)")
     full = os.path.join(args.out_dir, "mx_denue_full.parquet").replace("\\", "/")
     con.execute(f"COPY (SELECT * FROM raw) TO '{full}' (FORMAT PARQUET, COMPRESSION ZSTD)")
     print("wrote full", full, os.path.getsize(full), flush=True)
