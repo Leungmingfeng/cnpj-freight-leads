@@ -92,7 +92,7 @@ def main():
     con.execute("SET threads=4")
     con.execute("SET enable_progress_bar=false")
     file_list = "[" + ",".join("'" + f.replace("'", "''") + "'" for f in files) + "]"
-    read_opts = f"read_csv({file_list}, delim='{delim}', header=true, quote='\"', escape='\"', all_varchar=true, union_by_name=true, ignore_errors=true, filename=false)"
+    read_opts = f"read_csv({file_list}, delim='{delim}', header=true, quote='\"', escape='\"', all_varchar=true, union_by_name=true, ignore_errors=true, strict_mode=false, null_padding=true, filename=false)"
     con.execute(f"CREATE VIEW raw AS SELECT * FROM {read_opts}")
     print("raw rows", con.execute("SELECT count(*) FROM raw").fetchone()[0], flush=True)
     select_sql = f"""
@@ -104,7 +104,7 @@ def main():
         {activity_expr} AS industry_desc,
         {emp_expr} AS employee_range,
         {addr_full} AS address_full,
-        {sup} AS municipality,
+        {mun_expr} AS municipality,
         {ent_expr} AS state_region,
         {colonia_expr} AS neighborhood,
         {cp_expr} AS postal_code,
@@ -114,7 +114,7 @@ def main():
         {lat_expr} AS latitude,
         {lon_expr} AS longitude
       FROM raw
-    """.replace("{sup}", mun_expr)
+    """
     full = os.path.join(args.out_dir, "mx_denue_full.parquet").replace("\\", "/")
     t = time.time()
     con.execute(f"COPY (SELECT * FROM ({select_sql})) TO '{full}' (FORMAT PARQUET, COMPRESSION ZSTD)")
