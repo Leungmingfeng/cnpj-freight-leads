@@ -38,6 +38,13 @@ jobs:
               && echo "OK $f $(stat -c%s "data/denue_zips/$f")" \
               || echo "FAIL $f"
           ' _ {}
+          python - <<'PY'
+          import glob, os, zipfile
+          for f in glob.glob('data/denue_zips/*.zip'):
+              if os.path.getsize(f) < 10000 or not zipfile.is_zipfile(f):
+                  print('BAD_ZIP_REMOVE', f, os.path.getsize(f), flush=True)
+                  os.remove(f)
+          PY
           echo "Retry missing states sequentially"
           for i in $(seq -w 1 32); do
             f="data/denue_zips/denue_${i}_csv.zip"
