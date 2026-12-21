@@ -73,9 +73,12 @@ jobs:
                   print('EXTRACT_FAIL', z, type(e).__name__, str(e)[:200], flush=True)
           print('CSVS', len(glob.glob('data/denue_csv/*.csv')), flush=True)
           PY
+          rm -rf data/denue_zips
 
       - name: Build full and logistics DENUE Parquet
         run: |
+          set -o pipefail
+          df -h
           python lead_pipeline/build_mx_denue_full.py --csv-dir data/denue_csv --out-dir data/mx_denue 2>&1 | tee build.log
 
       - name: Upload build log on failure
