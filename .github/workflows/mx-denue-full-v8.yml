@@ -91,14 +91,22 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          ls -lh data/mx_denue/
           gh release view mx-denue-full-v8 >/dev/null 2>&1 || gh release create mx-denue-full-v8 \
             --title "Mexico INEGI DENUE full bulk v8" \
             --notes "Official INEGI DENUE 2026 state CSV bulk downloads, normalized to Parquet (all establishments + freight/logistics subset). Public open data."
           gh release upload mx-denue-full-v8 \
-            data/mx_denue/mx_denue_full.parquet \
             data/mx_denue/mx_denue_logistics.parquet \
             data/mx_denue/mx_denue_summary.json \
             --clobber
+          fullsize=$(stat -c%s data/mx_denue/mx_denue_full.parquet)
+          echo "full parquet bytes $fullsize"
+          if [ "$fullsize" -gt 1800000000 ]; then
+            split -b 1400000000 -d --additional-suffix=.part data/mx_denue/mx_denue_full.parquet data/mx_denue/mx_denue_full_part_
+            gh release upload mx-denue-full-v8 data/mx_denue/mx_denue_full_part_* --clobber || echo "FULL_PARTS_UPLOAD_FAILED"
+          else
+            gh release upload mx-denue-full-v8 data/mx_denue/mx_denue_full.parquet --clobber || echo "FULL_UPLOAD_FAILED"
+          fi
 
       - name: Publish status summary
         if: always()
@@ -107,7 +115,8 @@ jobs:
           cp data/mx_denue/mx_denue_summary.json results/mx_denue_summary_v8.json 2>/dev/null || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main || true
           git add results/ || true
           git commit -m "Update MX DENUE full build status v8 [skip ci]" || echo "no changes"
           git pull --rebase origin main || true
-          git push origin HEAD:main || echo "push failed"
+          git push origin HEAD:main || (git pull --rebase origin main || true; git push origin HEAD:main) || echo "push failed"
