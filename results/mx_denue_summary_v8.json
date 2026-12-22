@@ -1,232 +1,340 @@
 {
-  "total_rows": 634296,
-  "with_name": 634296,
-  "with_phone": 249644,
-  "with_email": 0,
-  "with_website": 0,
-  "with_employee_range": 634296,
-  "logistics_rows": 2159,
-  "logistics_with_phone": 711,
-  "logistics_with_email": 0,
+  "total_rows": 5326680,
+  "with_name": 5326680,
+  "with_phone": 2165349,
+  "with_email": 846588,
+  "with_website": 340323,
+  "with_employee_range": 5326680,
+  "logistics_rows": 14489,
+  "logistics_with_phone": 4447,
+  "logistics_with_email": 6596,
+  "logistics_with_website": 4676,
   "top_logistics_activities": [
+    [
+      "492110",
+      "Servicios de mensajería y paquetería foránea",
+      4977
+    ],
     [
       "488511",
       "Servicios de agencias aduanales",
-      1575
+      2601
+    ],
+    [
+      "488519",
+      "Otros servicios de intermediación para el transporte de carga",
+      2463
+    ],
+    [
+      "492210",
+      "Servicios de mensajería y paquetería local",
+      1679
     ],
     [
       "484210",
       "Servicios de mudanzas",
-      219
+      605
     ],
     [
       "493119",
       "Otros servicios de almacenamiento general sin instalaciones especializadas",
-      178
+      519
+    ],
+    [
+      "493130",
+      "Almacenamiento de productos agrícolas que no requieren refrigeración",
+      295
+    ],
+    [
+      "481111",
+      "Transporte aéreo regular en líneas aéreas nacionales",
+      264
+    ],
+    [
+      "493120",
+      "Almacenamiento con refrigeración",
+      173
+    ],
+    [
+      "488190",
+      "Otros servicios relacionados con el transporte aéreo",
+      143
     ],
     [
       "493190",
       "Otros servicios de almacenamiento con instalaciones especializadas",
-      85
+      141
     ],
     [
       "482110",
       "Transporte por ferrocarril",
-      56
+      127
+    ],
+    [
+      "481112",
+      "Transporte aéreo regular en líneas aéreas extranjeras",
+      114
+    ],
+    [
+      "481210",
+      "Transporte aéreo no regular",
+      99
+    ],
+    [
+      "483111",
+      "Transporte marítimo de altura, excepto de petróleo y gas natural",
+      86
     ],
     [
       "488320",
       "Servicios de carga y descarga para el transporte por agua",
-      32
+      84
+    ],
+    [
+      "483112",
+      "Transporte marítimo de cabotaje, excepto de petróleo y gas natural",
+      51
     ],
     [
       "488210",
       "Servicios relacionados con el transporte por ferrocarril",
-      14
+      38
+    ],
+    [
+      "483113",
+      "Transporte marítimo de petróleo y gas natural",
+      30
     ]
   ],
   "top_activities": [
     [
+      "461110",
+      "Comercio al por menor en tiendas de abarrotes, ultramarinos y misceláneas",
+      581850
+    ],
+    [
+      "812110",
+      "Salones y clínicas de belleza y peluquerías",
+      252652
+    ],
+    [
+      "463211",
+      "Comercio al por menor de ropa, excepto de bebé y lencería",
+      156996
+    ],
+    [
+      "722513",
+      "Restaurantes con servicio de preparación de antojitos",
+      149295
+    ],
+    [
+      "722514",
+      "Restaurantes con servicio de preparación de tacos y tortas",
+      131635
+    ],
+    [
+      "465311",
+      "Comercio al por menor de artículos de papelería",
+      101917
+    ],
+    [
+      "311830",
+      "Elaboración de tortillas de maíz y molienda de nixtamal",
+      95411
+    ],
+    [
       "813210",
       "Asociaciones y organizaciones religiosas",
-      44911
+      88852
+    ],
+    [
+      "811111",
+      "Reparación mecánica en general de automóviles y camiones",
+      87269
     ],
     [
       "461130",
       "Comercio al por menor de frutas y verduras frescas",
-      40223
+      85676
+    ],
+    [
+      "722515",
+      "Cafeterías, fuentes de sodas, neverías, refresquerías y similares",
+      81095
+    ],
+    [
+      "722517",
+      "Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",
+      70331
+    ],
+    [
+      "722511",
+      "Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida",
+      66710
     ],
     [
       "621211",
       "Consultorios dentales del sector privado",
-      31936
+      65992
     ],
     [
       "461121",
       "Comercio al por menor de carnes rojas",
-      31895
+      65512
+    ],
+    [
+      "722519",
+      "Servicios de preparación de otros alimentos para consumo inmediato",
+      63572
+    ],
+    [
+      "467111",
+      "Comercio al por menor en ferreterías y tlapalerías",
+      63123
     ],
     [
       "465912",
       "Comercio al por menor de regalos",
-      31521
+      61140
     ],
     [
-      "461212",
-      "Comercio al por menor de cerveza",
-      23737
+      "466410",
+      "Comercio al por menor de artículos usados",
+      58150
     ],
     [
-      "461122",
-      "Comercio al por menor de carne de aves",
-      23454
-    ],
-    [
-      "722518",
-      "Restaurantes que preparan otro tipo de alimentos para llevar",
-      21009
-    ],
-    [
-      "463310",
-      "Comercio al por menor de calzado",
-      18938
-    ],
-    [
-      "466312",
-      "Comercio al por menor de plantas y flores naturales",
-      18406
-    ],
-    [
-      "461190",
-      "Comercio al por menor de otros alimentos",
-      17913
-    ],
-    [
-      "621111",
-      "Consultorios de medicina general del sector privado",
-      17353
-    ],
-    [
-      "621113",
-      "Consultorios de medicina especializada del sector privado",
-      15709
-    ],
-    [
-      "722412",
-      "Bares, cantinas y similares",
-      14823
-    ],
-    [
-      "462112",
-      "Comercio al por menor en minisupers",
-      14399
-    ],
-    [
-      "931610",
-      "Actividades administrativas de instituciones de bienestar social",
-      10661
-    ],
-    [
-      "467114",
-      "Comercio al por menor de vidrios y espejos",
-      9724
-    ],
-    [
-      "461140",
-      "Comercio al por menor de semillas y granos alimenticios, especias y chiles secos",
-      9176
-    ],
-    [
-      "561432",
-      "Servicios de acceso a computadoras",
-      8877
-    ],
-    [
-      "461170",
-      "Comercio al por menor de paletas de hielo y helados",
-      8770
+      "311812",
+      "Panificación tradicional",
+      57665
     ]
   ],
-  "header": [
-    "ID",
-    "CLEE",
-    "NOM_ESTAB",
-    "RAZ_SOCIAL",
-    "CODIGO_ACT",
-    "NOMBRE_ACT",
-    "PER_OCU",
-    "TIPO_VIAL",
-    "NOM_VIAL",
-    "TIPO_V_E_1",
-    "NOM_V_E_1",
-    "TIPO_V_E_2",
-    "NOM_V_E_2",
-    "TIPO_V_E_3",
-    "NOM_V_E_3",
-    "NUMERO_EXT",
-    "LETRA_EXT",
-    "EDIFICIO",
-    "EDIFICIO_E",
-    "NUMERO_INT",
-    "LETRA_INT",
-    "TIPO_ASENT",
-    "NOMB_ASENT",
-    "TIPOCENCOM",
-    "NOM_CENCOM",
-    "NUM_LOCAL",
-    "COD_POSTAL",
-    "CVEGEO",
-    "CVE_ENT",
-    "ENTIDAD",
-    "CVE_MUN",
-    "MUNICIPIO",
-    "CVE_LOC",
-    "LOCALIDAD",
-    "CVE_AGEB",
-    "CVE_MZA",
-    "TELEFONO",
-    "CORREOELEC",
-    "WWW",
-    "TIPOUNIECO",
-    "LATITUD",
-    "LONGITUD",
-    "FECHA_ALTA"
+  "per_file_rows": [
+    [
+      "denue_inegi_01_.csv",
+      72057
+    ],
+    [
+      "denue_inegi_02_.csv",
+      139561
+    ],
+    [
+      "denue_inegi_03_.csv",
+      42646
+    ],
+    [
+      "denue_inegi_04_.csv",
+      47852
+    ],
+    [
+      "denue_inegi_05_.csv",
+      127238
+    ],
+    [
+      "denue_inegi_06_.csv",
+      42223
+    ],
+    [
+      "denue_inegi_07_.csv",
+      251022
+    ],
+    [
+      "denue_inegi_08_.csv",
+      142528
+    ],
+    [
+      "denue_inegi_09_.csv",
+      463740
+    ],
+    [
+      "denue_inegi_10_.csv",
+      75154
+    ],
+    [
+      "denue_inegi_11_.csv",
+      297110
+    ],
+    [
+      "denue_inegi_12_.csv",
+      185902
+    ],
+    [
+      "denue_inegi_13_.csv",
+      160819
+    ],
+    [
+      "denue_inegi_14_.csv",
+      403409
+    ],
+    [
+      "denue_inegi_16_.csv",
+      287755
+    ],
+    [
+      "denue_inegi_17_.csv",
+      113201
+    ],
+    [
+      "denue_inegi_18_.csv",
+      73494
+    ],
+    [
+      "denue_inegi_19_.csv",
+      211718
+    ],
+    [
+      "denue_inegi_20_.csv",
+      280840
+    ],
+    [
+      "denue_inegi_21_.csv",
+      411395
+    ],
+    [
+      "denue_inegi_22_.csv",
+      109140
+    ],
+    [
+      "denue_inegi_23_.csv",
+      69300
+    ],
+    [
+      "denue_inegi_24_.csv",
+      127942
+    ],
+    [
+      "denue_inegi_25_.csv",
+      138911
+    ],
+    [
+      "denue_inegi_26_.csv",
+      128521
+    ],
+    [
+      "denue_inegi_27_.csv",
+      95477
+    ],
+    [
+      "denue_inegi_28_.csv",
+      149182
+    ],
+    [
+      "denue_inegi_29_.csv",
+      99527
+    ],
+    [
+      "denue_inegi_30_.csv",
+      357305
+    ],
+    [
+      "denue_inegi_31_.csv",
+      146448
+    ],
+    [
+      "denue_inegi_32_.csv",
+      75263
+    ]
   ],
-  "delimiter": ",",
-  "encoding": "latin1",
-  "download_url_pattern": "https://www.inegi.org.mx/contenidos/masiva/denue/denue_XX_csv.zip",
+  "errors": [],
   "source": "INEGI DENUE official bulk CSV (2026 edition)",
-  "files": [
-    "data/denue_csv/denue_inegi_01_.csv",
-    "data/denue_csv/denue_inegi_02_.csv",
-    "data/denue_csv/denue_inegi_03_.csv",
-    "data/denue_csv/denue_inegi_04_.csv",
-    "data/denue_csv/denue_inegi_05_.csv",
-    "data/denue_csv/denue_inegi_06_.csv",
-    "data/denue_csv/denue_inegi_07_.csv",
-    "data/denue_csv/denue_inegi_08_.csv",
-    "data/denue_csv/denue_inegi_09_.csv",
-    "data/denue_csv/denue_inegi_10_.csv",
-    "data/denue_csv/denue_inegi_11_.csv",
-    "data/denue_csv/denue_inegi_12_.csv",
-    "data/denue_csv/denue_inegi_13_.csv",
-    "data/denue_csv/denue_inegi_14_.csv",
-    "data/denue_csv/denue_inegi_16_.csv",
-    "data/denue_csv/denue_inegi_17_.csv",
-    "data/denue_csv/denue_inegi_18_.csv",
-    "data/denue_csv/denue_inegi_19_.csv",
-    "data/denue_csv/denue_inegi_20_.csv",
-    "data/denue_csv/denue_inegi_21_.csv",
-    "data/denue_csv/denue_inegi_22_.csv",
-    "data/denue_csv/denue_inegi_23_.csv",
-    "data/denue_csv/denue_inegi_24_.csv",
-    "data/denue_csv/denue_inegi_25_.csv",
-    "data/denue_csv/denue_inegi_26_.csv",
-    "data/denue_csv/denue_inegi_27_.csv",
-    "data/denue_csv/denue_inegi_28_.csv",
-    "data/denue_csv/denue_inegi_29_.csv",
-    "data/denue_csv/denue_inegi_30_.csv",
-    "data/denue_csv/denue_inegi_31_.csv",
-    "data/denue_csv/denue_inegi_32_.csv"
-  ]
+  "download_url_pattern": "https://www.inegi.org.mx/contenidos/masiva/denue/denue_XX_csv.zip"
 }
