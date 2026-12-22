@@ -1,5 +1,5 @@
 name: MX DENUE full bulk (B)
-# v8b: robust CSV dialect reading
+# v8e: parallel=false for quoted-newline normalized CSV
 
 on:
   push:
